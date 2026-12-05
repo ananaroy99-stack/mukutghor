@@ -1,0 +1,44 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+} 
+ 
+enum OrderStatus {
+  PENDING      // order nese, kaj shuru hoy nai
+  IN_PROGRESS  // kaj cholche
+  READY        // kaj shes, courier e dewar jonno ready
+  SHIPPED      // courier e create hoye geche
+  DELIVERED    // customer pesheche
+}
+
+ 
+
+model Order {
+  id          Int         @id @default(autoincrement())
+  name        String
+  phone       String
+  address     String
+  product     String
+  quantity    Int         @default(1)
+  price       Float
+  note        String?
+  status      OrderStatus @default(PENDING)
+
+  // courier info
+  courier       String?   // STEADFAST ba PATHAO
+  consignmentId String?
+  trackingCode  String?
+  shippedAt     DateTime?
+  deliveredAt   DateTime?
+
+  createdAt   DateTime    @default(now())
+
+  @@index([phone])
+  @@index([createdAt])
+  @@index([status])
+}

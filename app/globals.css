@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors */
+  --color-primary: #00875a;
+  --color-primary-foreground: #ffffff;
+
+  --color-primary-50: #e6f5ef;
+  --color-primary-100: #ccebe0;
+  --color-primary-200: #99d7c0;
+  --color-primary-300: #66c3a1;
+  --color-primary-400: #33af81;
+  --color-primary-500: #00875a;
+  --color-primary-600: #006a47;
+  --color-primary-700: #005039;
+  --color-primary-800: #003d2b;
+  --color-primary-900: #00271c;
+
+  /* Custom Brand Names */
+  --color-brand: #00875a;
+  --color-brand-light: #e6f5ef;
+  --color-brand-dark: #005039;
+
+  /* Container */
+  --container-7xl: 1280px;
+}
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+/* =========================================================
+   PREMIUM HERO BACKGROUND
+   ========================================================= */
+
+.hero-gradient {
+  position: relative;
+  padding: 1rem;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 8% 15%,
+      rgba(30, 58, 95, 0.07) 0,
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 92% 20%,
+      rgba(59, 130, 246, 0.06) 0,
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 70% 100%,
+      rgba(16, 185, 129, 0.045) 0,
+      transparent 35%
+    ),
+    linear-gradient(135deg, #ffffff 0%, #f8fafc 48%, #f7faff 100%);
+}
+
+/* =========================================================
+   SUBTLE ARCHITECTURAL GRID
+   ========================================================= */
+
+.dot-pattern {
+  background-image:
+    linear-gradient(rgba(30, 58, 95, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 58, 95, 0.025) 1px, transparent 1px);
+
+  background-size: 42px 42px;
+}
+
+/* =========================================================
+   OPTIONAL: SOFT GLOW
+   ========================================================= */
+
+.hero-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(30, 58, 95, 0.035),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 50%,
+      rgba(59, 130, 246, 0.035),
+      transparent 28%
+    );
+}
+
+/* =========================
+   Custom Container
+========================= */
+
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 15px;
+
+  @media (min-width: 640px) {
+    max-width: 640px;
+  }
+
+  @media (min-width: 768px) {
+    max-width: 768px;
+  }
+
+  @media (min-width: 1280px) {
+    max-width: 1280px;
+  }
+}
