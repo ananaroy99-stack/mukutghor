@@ -7,38 +7,45 @@ generator client {
 datasource db {
   provider = "postgresql"
 } 
- 
 enum OrderStatus {
-  PENDING      // order nese, kaj shuru hoy nai
-  IN_PROGRESS  // kaj cholche
-  READY        // kaj shes, courier e dewar jonno ready
-  SHIPPED      // courier e create hoye geche
-  DELIVERED    // customer pesheche
+  PENDING      // Order received, work not started
+  IN_PROGRESS  // Work in progress
+  READY        // Work completed, ready for courier
+  SHIPPED      // Handed over to courier
+  DELIVERED    // Delivered to customer
 }
 
- 
-
 model Order {
-  id          Int         @id @default(autoincrement())
-  name        String
-  phone       String
-  address     String
-  product     String
-  quantity    Int         @default(1)
-  price       Float
-  note        String?
-  status      OrderStatus @default(PENDING)
+  id        Int      @id @default(autoincrement())
 
-  // courier info
-  courier       String?   // STEADFAST ba PATHAO
+  // Customer information
+  name      String
+  phone     String
+  address   String
+
+  // Order information
+  product   String
+  images    Json     @default("[]")
+  date      DateTime
+  price     Decimal  @db.Decimal(10, 2)
+  note      String?
+quantity    Int? 
+  // Order status
+  status    OrderStatus @default(PENDING)
+
+  // Courier information
+  courier       String?
   consignmentId String?
   trackingCode  String?
   shippedAt     DateTime?
   deliveredAt   DateTime?
 
-  createdAt   DateTime    @default(now())
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([phone])
   @@index([createdAt])
   @@index([status])
+  @@index([date])
 }

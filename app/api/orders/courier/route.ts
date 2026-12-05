@@ -52,7 +52,6 @@ export async function POST(req: NextRequest) {
       chunk.map(async (o) => {
         try {
           const invoice = `ORD-${o.id}`;
-          const cod = o.price * o.quantity;
 
           const { consignmentId, trackingCode } =
             courier === "PATHAO"
@@ -62,8 +61,8 @@ export async function POST(req: NextRequest) {
                   phone: o.phone,
                   address: o.address,
                   product: o.product,
-                  quantity: o.quantity,
-                  cod,
+                  quantity: 1,
+                  cod: 0,
                   note: o.note,
                 })
               : await createSteadfastOrder({
@@ -71,7 +70,7 @@ export async function POST(req: NextRequest) {
                   name: o.name,
                   phone: o.phone,
                   address: o.address,
-                  cod: Math.round(cod),
+                  cod: Math.round(0),
                   note: o.note,
                 });
 

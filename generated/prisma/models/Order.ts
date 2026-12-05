@@ -28,14 +28,14 @@ export type AggregateOrder = {
 
 export type OrderAvgAggregateOutputType = {
   id: number | null
+  price: runtime.Decimal | null
   quantity: number | null
-  price: number | null
 }
 
 export type OrderSumAggregateOutputType = {
   id: number | null
+  price: runtime.Decimal | null
   quantity: number | null
-  price: number | null
 }
 
 export type OrderMinAggregateOutputType = {
@@ -44,9 +44,10 @@ export type OrderMinAggregateOutputType = {
   phone: string | null
   address: string | null
   product: string | null
-  quantity: number | null
-  price: number | null
+  date: Date | null
+  price: runtime.Decimal | null
   note: string | null
+  quantity: number | null
   status: $Enums.OrderStatus | null
   courier: string | null
   consignmentId: string | null
@@ -54,6 +55,7 @@ export type OrderMinAggregateOutputType = {
   shippedAt: Date | null
   deliveredAt: Date | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type OrderMaxAggregateOutputType = {
@@ -62,9 +64,10 @@ export type OrderMaxAggregateOutputType = {
   phone: string | null
   address: string | null
   product: string | null
-  quantity: number | null
-  price: number | null
+  date: Date | null
+  price: runtime.Decimal | null
   note: string | null
+  quantity: number | null
   status: $Enums.OrderStatus | null
   courier: string | null
   consignmentId: string | null
@@ -72,6 +75,7 @@ export type OrderMaxAggregateOutputType = {
   shippedAt: Date | null
   deliveredAt: Date | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type OrderCountAggregateOutputType = {
@@ -80,9 +84,11 @@ export type OrderCountAggregateOutputType = {
   phone: number
   address: number
   product: number
-  quantity: number
+  images: number
+  date: number
   price: number
   note: number
+  quantity: number
   status: number
   courier: number
   consignmentId: number
@@ -90,20 +96,21 @@ export type OrderCountAggregateOutputType = {
   shippedAt: number
   deliveredAt: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
 
 export type OrderAvgAggregateInputType = {
   id?: true
-  quantity?: true
   price?: true
+  quantity?: true
 }
 
 export type OrderSumAggregateInputType = {
   id?: true
-  quantity?: true
   price?: true
+  quantity?: true
 }
 
 export type OrderMinAggregateInputType = {
@@ -112,9 +119,10 @@ export type OrderMinAggregateInputType = {
   phone?: true
   address?: true
   product?: true
-  quantity?: true
+  date?: true
   price?: true
   note?: true
+  quantity?: true
   status?: true
   courier?: true
   consignmentId?: true
@@ -122,6 +130,7 @@ export type OrderMinAggregateInputType = {
   shippedAt?: true
   deliveredAt?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type OrderMaxAggregateInputType = {
@@ -130,9 +139,10 @@ export type OrderMaxAggregateInputType = {
   phone?: true
   address?: true
   product?: true
-  quantity?: true
+  date?: true
   price?: true
   note?: true
+  quantity?: true
   status?: true
   courier?: true
   consignmentId?: true
@@ -140,6 +150,7 @@ export type OrderMaxAggregateInputType = {
   shippedAt?: true
   deliveredAt?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type OrderCountAggregateInputType = {
@@ -148,9 +159,11 @@ export type OrderCountAggregateInputType = {
   phone?: true
   address?: true
   product?: true
-  quantity?: true
+  images?: true
+  date?: true
   price?: true
   note?: true
+  quantity?: true
   status?: true
   courier?: true
   consignmentId?: true
@@ -158,6 +171,7 @@ export type OrderCountAggregateInputType = {
   shippedAt?: true
   deliveredAt?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -253,9 +267,11 @@ export type OrderGroupByOutputType = {
   phone: string
   address: string
   product: string
-  quantity: number
-  price: number
+  images: runtime.JsonValue
+  date: Date
+  price: runtime.Decimal
   note: string | null
+  quantity: number | null
   status: $Enums.OrderStatus
   courier: string | null
   consignmentId: string | null
@@ -263,6 +279,7 @@ export type OrderGroupByOutputType = {
   shippedAt: Date | null
   deliveredAt: Date | null
   createdAt: Date
+  updatedAt: Date
   _count: OrderCountAggregateOutputType | null
   _avg: OrderAvgAggregateOutputType | null
   _sum: OrderSumAggregateOutputType | null
@@ -294,9 +311,11 @@ export type OrderWhereInput = {
   phone?: Prisma.StringFilter<"Order"> | string
   address?: Prisma.StringFilter<"Order"> | string
   product?: Prisma.StringFilter<"Order"> | string
-  quantity?: Prisma.IntFilter<"Order"> | number
-  price?: Prisma.FloatFilter<"Order"> | number
+  images?: Prisma.JsonFilter<"Order">
+  date?: Prisma.DateTimeFilter<"Order"> | Date | string
+  price?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   note?: Prisma.StringNullableFilter<"Order"> | string | null
+  quantity?: Prisma.IntNullableFilter<"Order"> | number | null
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
   courier?: Prisma.StringNullableFilter<"Order"> | string | null
   consignmentId?: Prisma.StringNullableFilter<"Order"> | string | null
@@ -304,6 +323,7 @@ export type OrderWhereInput = {
   shippedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   deliveredAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
 }
 
 export type OrderOrderByWithRelationInput = {
@@ -312,9 +332,11 @@ export type OrderOrderByWithRelationInput = {
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
   product?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
+  images?: Prisma.SortOrder
+  date?: Prisma.SortOrder
   price?: Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
+  quantity?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   courier?: Prisma.SortOrderInput | Prisma.SortOrder
   consignmentId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -322,6 +344,7 @@ export type OrderOrderByWithRelationInput = {
   shippedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -333,9 +356,11 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   phone?: Prisma.StringFilter<"Order"> | string
   address?: Prisma.StringFilter<"Order"> | string
   product?: Prisma.StringFilter<"Order"> | string
-  quantity?: Prisma.IntFilter<"Order"> | number
-  price?: Prisma.FloatFilter<"Order"> | number
+  images?: Prisma.JsonFilter<"Order">
+  date?: Prisma.DateTimeFilter<"Order"> | Date | string
+  price?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   note?: Prisma.StringNullableFilter<"Order"> | string | null
+  quantity?: Prisma.IntNullableFilter<"Order"> | number | null
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
   courier?: Prisma.StringNullableFilter<"Order"> | string | null
   consignmentId?: Prisma.StringNullableFilter<"Order"> | string | null
@@ -343,6 +368,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   shippedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   deliveredAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
 }, "id">
 
 export type OrderOrderByWithAggregationInput = {
@@ -351,9 +377,11 @@ export type OrderOrderByWithAggregationInput = {
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
   product?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
+  images?: Prisma.SortOrder
+  date?: Prisma.SortOrder
   price?: Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
+  quantity?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   courier?: Prisma.SortOrderInput | Prisma.SortOrder
   consignmentId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -361,6 +389,7 @@ export type OrderOrderByWithAggregationInput = {
   shippedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrderCountOrderByAggregateInput
   _avg?: Prisma.OrderAvgOrderByAggregateInput
   _max?: Prisma.OrderMaxOrderByAggregateInput
@@ -377,9 +406,11 @@ export type OrderScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringWithAggregatesFilter<"Order"> | string
   address?: Prisma.StringWithAggregatesFilter<"Order"> | string
   product?: Prisma.StringWithAggregatesFilter<"Order"> | string
-  quantity?: Prisma.IntWithAggregatesFilter<"Order"> | number
-  price?: Prisma.FloatWithAggregatesFilter<"Order"> | number
+  images?: Prisma.JsonWithAggregatesFilter<"Order">
+  date?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
+  price?: Prisma.DecimalWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   note?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  quantity?: Prisma.IntNullableWithAggregatesFilter<"Order"> | number | null
   status?: Prisma.EnumOrderStatusWithAggregatesFilter<"Order"> | $Enums.OrderStatus
   courier?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   consignmentId?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
@@ -387,6 +418,7 @@ export type OrderScalarWhereWithAggregatesInput = {
   shippedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   deliveredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
 }
 
 export type OrderCreateInput = {
@@ -394,9 +426,11 @@ export type OrderCreateInput = {
   phone: string
   address: string
   product: string
-  quantity?: number
-  price: number
+  images?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  date: Date | string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
   note?: string | null
+  quantity?: number | null
   status?: $Enums.OrderStatus
   courier?: string | null
   consignmentId?: string | null
@@ -404,6 +438,7 @@ export type OrderCreateInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type OrderUncheckedCreateInput = {
@@ -412,9 +447,11 @@ export type OrderUncheckedCreateInput = {
   phone: string
   address: string
   product: string
-  quantity?: number
-  price: number
+  images?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  date: Date | string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
   note?: string | null
+  quantity?: number | null
   status?: $Enums.OrderStatus
   courier?: string | null
   consignmentId?: string | null
@@ -422,6 +459,7 @@ export type OrderUncheckedCreateInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type OrderUpdateInput = {
@@ -429,9 +467,11 @@ export type OrderUpdateInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   product?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  images?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   courier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   consignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -439,6 +479,7 @@ export type OrderUpdateInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type OrderUncheckedUpdateInput = {
@@ -447,9 +488,11 @@ export type OrderUncheckedUpdateInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   product?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  images?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   courier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   consignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -457,6 +500,7 @@ export type OrderUncheckedUpdateInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type OrderCreateManyInput = {
@@ -465,9 +509,11 @@ export type OrderCreateManyInput = {
   phone: string
   address: string
   product: string
-  quantity?: number
-  price: number
+  images?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  date: Date | string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
   note?: string | null
+  quantity?: number | null
   status?: $Enums.OrderStatus
   courier?: string | null
   consignmentId?: string | null
@@ -475,6 +521,7 @@ export type OrderCreateManyInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type OrderUpdateManyMutationInput = {
@@ -482,9 +529,11 @@ export type OrderUpdateManyMutationInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   product?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  images?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   courier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   consignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -492,6 +541,7 @@ export type OrderUpdateManyMutationInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type OrderUncheckedUpdateManyInput = {
@@ -500,9 +550,11 @@ export type OrderUncheckedUpdateManyInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   product?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  images?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
   courier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   consignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -510,6 +562,7 @@ export type OrderUncheckedUpdateManyInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type OrderCountOrderByAggregateInput = {
@@ -518,9 +571,11 @@ export type OrderCountOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
   product?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
+  images?: Prisma.SortOrder
+  date?: Prisma.SortOrder
   price?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   status?: Prisma.SortOrder
   courier?: Prisma.SortOrder
   consignmentId?: Prisma.SortOrder
@@ -528,12 +583,13 @@ export type OrderCountOrderByAggregateInput = {
   shippedAt?: Prisma.SortOrder
   deliveredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type OrderAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
 }
 
 export type OrderMaxOrderByAggregateInput = {
@@ -542,9 +598,10 @@ export type OrderMaxOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
   product?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
+  date?: Prisma.SortOrder
   price?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   status?: Prisma.SortOrder
   courier?: Prisma.SortOrder
   consignmentId?: Prisma.SortOrder
@@ -552,6 +609,7 @@ export type OrderMaxOrderByAggregateInput = {
   shippedAt?: Prisma.SortOrder
   deliveredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type OrderMinOrderByAggregateInput = {
@@ -560,9 +618,10 @@ export type OrderMinOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
   product?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
+  date?: Prisma.SortOrder
   price?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   status?: Prisma.SortOrder
   courier?: Prisma.SortOrder
   consignmentId?: Prisma.SortOrder
@@ -570,36 +629,41 @@ export type OrderMinOrderByAggregateInput = {
   shippedAt?: Prisma.SortOrder
   deliveredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type OrderSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
 }
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type DateTimeFieldUpdateOperationsInput = {
+  set?: Date | string
 }
 
-export type FloatFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type DecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type EnumOrderStatusFieldUpdateOperationsInput = {
@@ -610,8 +674,12 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 
@@ -622,9 +690,11 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   phone?: boolean
   address?: boolean
   product?: boolean
-  quantity?: boolean
+  images?: boolean
+  date?: boolean
   price?: boolean
   note?: boolean
+  quantity?: boolean
   status?: boolean
   courier?: boolean
   consignmentId?: boolean
@@ -632,6 +702,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   shippedAt?: boolean
   deliveredAt?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["order"]>
 
 export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -640,9 +711,11 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   phone?: boolean
   address?: boolean
   product?: boolean
-  quantity?: boolean
+  images?: boolean
+  date?: boolean
   price?: boolean
   note?: boolean
+  quantity?: boolean
   status?: boolean
   courier?: boolean
   consignmentId?: boolean
@@ -650,6 +723,7 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   shippedAt?: boolean
   deliveredAt?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["order"]>
 
 export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -658,9 +732,11 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   phone?: boolean
   address?: boolean
   product?: boolean
-  quantity?: boolean
+  images?: boolean
+  date?: boolean
   price?: boolean
   note?: boolean
+  quantity?: boolean
   status?: boolean
   courier?: boolean
   consignmentId?: boolean
@@ -668,6 +744,7 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   shippedAt?: boolean
   deliveredAt?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["order"]>
 
 export type OrderSelectScalar = {
@@ -676,9 +753,11 @@ export type OrderSelectScalar = {
   phone?: boolean
   address?: boolean
   product?: boolean
-  quantity?: boolean
+  images?: boolean
+  date?: boolean
   price?: boolean
   note?: boolean
+  quantity?: boolean
   status?: boolean
   courier?: boolean
   consignmentId?: boolean
@@ -686,9 +765,10 @@ export type OrderSelectScalar = {
   shippedAt?: boolean
   deliveredAt?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "phone" | "address" | "product" | "quantity" | "price" | "note" | "status" | "courier" | "consignmentId" | "trackingCode" | "shippedAt" | "deliveredAt" | "createdAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "phone" | "address" | "product" | "images" | "date" | "price" | "note" | "quantity" | "status" | "courier" | "consignmentId" | "trackingCode" | "shippedAt" | "deliveredAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 
 export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Order"
@@ -699,9 +779,11 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     phone: string
     address: string
     product: string
-    quantity: number
-    price: number
+    images: runtime.JsonValue
+    date: Date
+    price: runtime.Decimal
     note: string | null
+    quantity: number | null
     status: $Enums.OrderStatus
     courier: string | null
     consignmentId: string | null
@@ -709,6 +791,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     shippedAt: Date | null
     deliveredAt: Date | null
     createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["order"]>
   composites: {}
 }
@@ -1137,9 +1220,11 @@ export interface OrderFieldRefs {
   readonly phone: Prisma.FieldRef<"Order", 'String'>
   readonly address: Prisma.FieldRef<"Order", 'String'>
   readonly product: Prisma.FieldRef<"Order", 'String'>
-  readonly quantity: Prisma.FieldRef<"Order", 'Int'>
-  readonly price: Prisma.FieldRef<"Order", 'Float'>
+  readonly images: Prisma.FieldRef<"Order", 'Json'>
+  readonly date: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly price: Prisma.FieldRef<"Order", 'Decimal'>
   readonly note: Prisma.FieldRef<"Order", 'String'>
+  readonly quantity: Prisma.FieldRef<"Order", 'Int'>
   readonly status: Prisma.FieldRef<"Order", 'OrderStatus'>
   readonly courier: Prisma.FieldRef<"Order", 'String'>
   readonly consignmentId: Prisma.FieldRef<"Order", 'String'>
@@ -1147,6 +1232,7 @@ export interface OrderFieldRefs {
   readonly shippedAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly deliveredAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>
 }
     
 

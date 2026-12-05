@@ -99,13 +99,16 @@ export default function OrdersPage() {
   }, [fetchOrders]);
 
   // Create / Update order
+
+  // Create / Update order
   const saveOrder = async (data: OrderFormData, id?: number) => {
     const payload = {
       name: data.name.trim(),
       phone: data.phone.trim(),
       address: data.address.trim(),
       product: data.product.trim(),
-      quantity: Number(data.quantity),
+      images: data.images,
+      date: data.date,
       price: Number(data.price),
       note: data.note.trim() || null,
     };
@@ -121,11 +124,13 @@ export default function OrdersPage() {
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(result.error || "Unable to save order");
+      throw new Error(result.message || result.error || "Unable to save order");
     }
 
     setNotice(id ? "Order updated successfully" : "Order created successfully");
+
     setEditingOrder(null);
+
     await load();
   };
 

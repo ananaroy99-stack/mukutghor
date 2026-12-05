@@ -1,6 +1,16 @@
-export type OrderStatus = "PENDING" | "READY" | "SHIPPED";
-
 export type CourierType = "STEADFAST" | "PATHAO";
+
+export type OrderStatus =
+  | "PENDING"
+  | "IN_PROGRESS"
+  | "READY"
+  | "SHIPPED"
+  | "DELIVERED";
+
+export type OrderImage = {
+  url: string;
+  publicId: string;
+};
 
 export type Order = {
   id: number;
@@ -8,13 +18,21 @@ export type Order = {
   phone: string;
   address: string;
   product: string;
-  quantity: number;
-  price: number;
+  images: OrderImage[];
+  date: string;
+  price: number | string;
   note: string | null;
+  quantity: string | null;
   status: OrderStatus;
-  trackingCode: string | null;
+
   courier: string | null;
+  consignmentId: string | null;
+  trackingCode: string | null;
+  shippedAt: string | null;
+  deliveredAt: string | null;
+
   createdAt: string;
+  updatedAt: string;
 };
 
 export type OrderFormData = {
@@ -22,7 +40,8 @@ export type OrderFormData = {
   phone: string;
   address: string;
   product: string;
-  quantity: string;
+  images: OrderImage[];
+  date: string;
   price: string;
   note: string;
 };
@@ -32,7 +51,10 @@ export const emptyOrderForm: OrderFormData = {
   phone: "",
   address: "",
   product: "",
-  quantity: "1",
+  images: [],
+  date: new Date().toLocaleDateString("en-CA", {
+    timeZone: "Asia/Dhaka",
+  }),
   price: "",
   note: "",
 };

@@ -1,3 +1,4 @@
+import { Prisma } from "@/generated/prisma/client";
 import { OrderStatus } from "@/generated/prisma/enums";
 import prisma from "@/lib/prisma";
 
@@ -31,33 +32,99 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const body = await req.json();
-  const { name, phone, address, product, quantity, price, note } = body;
+  try {
+    const body = await req.json();
 
-  if (!name || !phone || !address || !product || !price) {
+    const {
+      name,
+      phone,
+      address,
+      product,
+      images = [],
+      date,
+      price,
+      note,
+    } = body;
+
+    // Required field validation
+    if (
+      !name?.trim() ||
+      !phone?.trim() ||
+      !address?.trim() ||
+      !product?.trim() ||
+      !date ||
+      price === undefined ||
+      price === null ||
+      price === ""
+    ) {
+      return NextResponse.json(
+        { message: "Please fill in all required fields." },
+        { status: 400 },
+      );
+    }
+
+    // Price validation
+    const parsedPrice = Number(price);
+
+    if (!Number.isFinite(parsedPrice) || parsedPrice <= 0) {
+      return NextResponse.json({ message: "Invalid price." }, { status: 400 });
+    }
+
+    // Date validation
+    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return NextResponse.json(
+        { message: "Invalid order date." },
+        { status: 400 },
+      );
+    }
+
+    const orderDate = new Date(`${date}T00:00:00.000+06:00`);
+
+    if (Number.isNaN(orderDate.getTime())) {
+      return NextResponse.json(
+        { message: "Invalid order date." },
+        { status: 400 },
+      );
+    }
+
+    // Image validation
+    if (
+      !Array.isArray(images) ||
+      images.some(
+        (image) =>
+          typeof image?.url !== "string" || typeof image?.publicId !== "string",
+      )
+    ) {
+      return NextResponse.json({ message: "Invalid images." }, { status: 400 });
+    }
+
+    const order = await prisma.order.create({
+      data: {
+        name: String(name).trim(),
+        phone: String(phone).trim(),
+        address: String(address).trim(),
+        product: String(product).trim(),
+        images,
+        date: orderDate,
+        price: new Prisma.Decimal(String(price)),
+        note: note?.trim() || null,
+      },
+    });
+
     return NextResponse.json(
-      { error: "Required field missing" },
-      { status: 400 },
+      {
+        success: true,
+        message: "Order created successfully.",
+        data: order,
+      },
+      { status: 201 },
+    );
+  } catch (error) {
+    console.error("Create order error:", error);
+
+    return NextResponse.json(
+      { message: "Failed to create order." },
+      { status: 500 },
     );
   }
-  if (!/^(\+?88)?01[3-9]\d{8}$/.test(String(phone).trim())) {
-    return NextResponse.json(
-      { error: "Invalid phone number" },
-      { status: 400 },
-    );
-  }
-
-  const order = await prisma.order.create({
-    data: {
-      name: String(name).trim(),
-      phone: String(phone).trim(),
-      address: String(address).trim(),
-      product: String(product).trim(),
-      quantity: Math.max(1, Number(quantity) || 1),
-      price: Number(price),
-      note: note ? String(note).trim() : null,
-    },
-  });
-
-  return NextResponse.json(order, { status: 201 });
 }

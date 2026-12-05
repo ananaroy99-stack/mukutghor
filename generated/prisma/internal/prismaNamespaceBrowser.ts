@@ -76,16 +76,19 @@ export const OrderScalarFieldEnum = {
   phone: 'phone',
   address: 'address',
   product: 'product',
-  quantity: 'quantity',
+  images: 'images',
+  date: 'date',
   price: 'price',
   note: 'note',
+  quantity: 'quantity',
   status: 'status',
   courier: 'courier',
   consignmentId: 'consignmentId',
   trackingCode: 'trackingCode',
   shippedAt: 'shippedAt',
   deliveredAt: 'deliveredAt',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
@@ -99,12 +102,28 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 export const NullsOrder = {

@@ -3,6 +3,7 @@
 import { Order, OrderFormData, emptyOrderForm } from "@/types/order";
 import { Loader2, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import ImageUpload from "../imageUpload";
 
 type Props = {
   open: boolean;
@@ -17,14 +18,15 @@ const inputClass =
 const labelClass = "mb-1 block text-xs font-medium text-gray-600";
 
 const getInitialForm = (order?: Order | null): OrderFormData => {
-  if (!order) return { ...emptyOrderForm };
+  if (!order) return { ...emptyOrderForm, images: [] };
 
   return {
     name: order.name ?? "",
     phone: order.phone ?? "",
     address: order.address ?? "",
     product: order.product ?? "",
-    quantity: String(order.quantity ?? 1),
+    images: Array.isArray(order.images) ? order.images : [],
+    date: order.date ? String(order.date).slice(0, 10) : emptyOrderForm.date,
     price: String(order.price ?? ""),
     note: order.note ?? "",
   };
@@ -36,12 +38,11 @@ export default function OrderForm({ open, order, onClose, onSubmit }: Props) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  // Update form whenever the selected order changes.
   useEffect(() => {
-    if (open) {
-      setForm(getInitialForm(order));
-      setError("");
-    }
+    if (!open) return;
+
+    setForm(getInitialForm(order));
+    setError("");
   }, [order, open]);
 
   if (!open) return null;
@@ -71,9 +72,15 @@ export default function OrderForm({ open, order, onClose, onSubmit }: Props) {
     const address = form.address.trim();
     const product = form.product.trim();
     const price = Number(form.price);
-    const quantity = Number(form.quantity);
 
-    if (!name || !phone || !address || !product || !form.price.trim()) {
+    if (
+      !name ||
+      !phone ||
+      !address ||
+      !product ||
+      !form.date ||
+      !form.price.trim()
+    ) {
       setError("Please fill in all required fields.");
       return;
     }
@@ -83,22 +90,25 @@ export default function OrderForm({ open, order, onClose, onSubmit }: Props) {
       return;
     }
 
-    if (!Number.isInteger(quantity) || quantity < 1) {
-      setError("Quantity must be at least 1.");
+    if (
+      !Array.isArray(form.images) ||
+      form.images.some((image) => !image.url?.trim() || !image.publicId?.trim())
+    ) {
+      setError("Please check your uploaded images.");
       return;
     }
 
     const formData: OrderFormData = {
-      ...form,
       name,
       phone,
       address,
       product,
-      quantity: String(quantity),
+      images: form.images,
+      date: form.date,
       price: String(price),
       note: form.note.trim(),
     };
-
+    console.log(formData);
     try {
       setSaving(true);
 
@@ -114,23 +124,21 @@ export default function OrderForm({ open, order, onClose, onSubmit }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-2 sm:p-3"
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget && !saving) {
-          onClose();
-        }
+        if (e.target === e.currentTarget && !saving) onClose();
       }}
     >
-      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white shadow-xl">
+      <div className="max-h-[95vh] w-full max-w-md overflow-y-auto rounded-lg bg-white shadow-xl">
         {/* Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white px-4 py-3">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-white px-3 py-2.5">
           <div>
             <h2 className="text-sm font-semibold text-gray-800">
               {order ? "Edit Order" : "New Order"}
             </h2>
 
-            <p className="mt-0.5 text-xs text-gray-400">
-              {order ? `Order #${order.id}` : "Add customer order details"}
+            <p className="text-[11px] text-gray-400">
+              {order ? `Order #${order.id}` : "Customer order details"}
             </p>
           </div>
 
@@ -138,15 +146,15 @@ export default function OrderForm({ open, order, onClose, onSubmit }: Props) {
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="rounded-md p-1.5 text-gray-500 hover:bg-gray-100 disabled:opacity-40"
+            className="rounded-md p-1 text-gray-500 hover:bg-gray-100 disabled:opacity-40"
           >
-            <X size={17} />
+            <X size={16} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3 p-4">
+        <form onSubmit={handleSubmit} className="space-y-2.5 p-3">
           {/* Customer Information */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2.5">
             <div>
               <label className={labelClass}>Customer Name *</label>
               <input
@@ -200,16 +208,23 @@ export default function OrderForm({ open, order, onClose, onSubmit }: Props) {
             />
           </div>
 
-          {/* Quantity & Price */}
-          <div className="grid grid-cols-2 gap-3">
+          {/* Images */}
+          <ImageUpload
+            images={form.images}
+            onChange={(images) => {
+              setForm((prev) => ({ ...prev, images }));
+              setError("");
+            }}
+          />
+
+          {/* Date & Price */}
+          <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className={labelClass}>Quantity *</label>
+              <label className={labelClass}>Order Date *</label>
               <input
-                type="number"
-                min="1"
-                step="1"
-                name="quantity"
-                value={form.quantity}
+                type="date"
+                name="date"
+                value={form.date}
                 onChange={handleChange}
                 className={inputClass}
                 required
@@ -225,7 +240,7 @@ export default function OrderForm({ open, order, onClose, onSubmit }: Props) {
                 name="price"
                 value={form.price}
                 onChange={handleChange}
-                placeholder="Total amount"
+                placeholder="Amount"
                 className={inputClass}
                 required
               />
@@ -247,18 +262,18 @@ export default function OrderForm({ open, order, onClose, onSubmit }: Props) {
 
           {/* Error */}
           {error && (
-            <p className="rounded-md border border-red-100 bg-red-50 px-3 py-2 text-xs text-red-600">
+            <p className="rounded-md bg-red-50 px-2.5 py-2 text-xs text-red-600">
               {error}
             </p>
           )}
 
           {/* Actions */}
-          <div className="flex justify-end gap-2 border-t border-gray-100 pt-3">
+          <div className="flex justify-end gap-2 border-t pt-2.5">
             <button
               type="button"
               onClick={onClose}
               disabled={saving}
-              className="rounded-md border border-gray-200 px-3 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+              className="rounded-md border px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 disabled:opacity-50"
             >
               Cancel
             </button>
@@ -266,10 +281,9 @@ export default function OrderForm({ open, order, onClose, onSubmit }: Props) {
             <button
               type="submit"
               disabled={saving}
-              className="flex items-center gap-1.5 rounded-md bg-blue-600 px-4 py-2 text-xs font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {saving && <Loader2 size={14} className="animate-spin" />}
-
+              {saving && <Loader2 size={13} className="animate-spin" />}
               {order ? "Update Order" : "Create Order"}
             </button>
           </div>
